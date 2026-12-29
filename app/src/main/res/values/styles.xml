@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">Позволяет скрывать и возвращать снег двойным нажатием кнопки громкости даже при минимальной или максимальной громкости.</string>
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D1522</item>
+        <item name="android:statusBarColor">#0D1522</item>
+        <item name="android:navigationBarColor">#0D1522</item>
+    </style>
+</resources>

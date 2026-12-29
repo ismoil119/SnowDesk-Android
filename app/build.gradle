@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.snowdesk.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.snowdesk.mobile'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '1.0.2'
+    }
+
+    signingConfigs {
+        release {
+            def ks = file('../snowdesk.keystore')
+            if (ks.exists()) {
+                storeFile ks
+                storePassword 'snowdesk123'
+                keyAlias 'snowdesk'
+                keyPassword 'snowdesk123'
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            def ks = file('../snowdesk.keystore')
+            signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
