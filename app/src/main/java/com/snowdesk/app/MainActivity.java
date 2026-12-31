@@ -253,11 +253,7 @@ public class MainActivity extends Activity {
     private void startSnowService() {
         Intent i = new Intent(this, SnowOverlayService.class);
         i.setAction(SnowOverlayService.ACTION_START);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(i);
-        } else {
-            startService(i);
-        }
+        startForegroundService(i);
     }
 
     private void sendServiceAction(String action) {

@@ -148,13 +148,10 @@ public class SnowOverlayService extends Service {
         overlayView.getWorld().setIntensity(sIntensity);
         overlayView.setExitPlayModeListener(() -> setPlayMode(false));
 
-        int overlayType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                : WindowManager.LayoutParams.TYPE_PHONE;
         layoutParams = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
-                overlayType,
+                WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                         | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                         | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
@@ -179,7 +176,7 @@ public class SnowOverlayService extends Service {
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(systemReceiver, filter, Context.RECEIVER_EXPORTED);
+            registerReceiver(systemReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
         } else {
             registerReceiver(systemReceiver, filter);
         }
@@ -255,17 +252,15 @@ public class SnowOverlayService extends Service {
     }
 
     private void createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            NotificationChannel ch = new NotificationChannel(
-                    CHANNEL_ID,
-                    "SnowDesk — снег на экране",
-                    NotificationManager.IMPORTANCE_LOW
-            );
-            ch.setDescription("Управление снегом поверх экрана");
-            ch.setShowBadge(false);
-            NotificationManager nm = getSystemService(NotificationManager.class);
-            if (nm != null) nm.createNotificationChannel(ch);
-        }
+        NotificationChannel ch = new NotificationChannel(
+                CHANNEL_ID,
+                "SnowDesk — снег на экране",
+                NotificationManager.IMPORTANCE_LOW
+        );
+        ch.setDescription("Управление снегом поверх экрана");
+        ch.setShowBadge(false);
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm != null) nm.createNotificationChannel(ch);
     }
 
     private Notification buildNotification() {
@@ -287,9 +282,7 @@ public class SnowOverlayService extends Service {
                 : (sPlayMode ? "SnowDesk — режим игры" : "SnowDesk — снег идёт");
         String text = "2× кнопка громкости — " + (sSnowHidden ? "вернуть снег" : "скрыть снег");
 
-        Notification.Builder nb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                ? new Notification.Builder(this, CHANNEL_ID)
-                : new Notification.Builder(this);
+        Notification.Builder nb = new Notification.Builder(this, CHANNEL_ID);
         return nb
                 .setSmallIcon(R.drawable.ic_snow_notif)
                 .setContentTitle(title)

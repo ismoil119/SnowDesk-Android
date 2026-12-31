@@ -4,7 +4,10 @@ local.properties
 .idea/
 build/
 app/build/
+dist/
 *.keystore
 *.jks
+*.apk
+*.idsig
 .DS_Store
 Thumbs.db
